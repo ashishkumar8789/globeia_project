@@ -1,0 +1,33 @@
+{
+  "name": "papertrail",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "tsc -p tsconfig.server.json && node build/server/index.js --dev",
+    "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build",
+    "start": "node build/server/index.js",
+    "start:tracking": "node build/server/index.js --tracking",
+    "test": "tsc -p tsconfig.server.json && node --test \"build/tests/*.test.js\"",
+    "test:browser": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.2.5",
+    "express": "^5.2.1",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
+  }
+}
