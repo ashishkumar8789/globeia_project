@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { deadlineStatus, dueDate, validateDate, workingDays } from '../server/rules.js'
@@ -27,6 +27,19 @@ test('at risk includes today through two working days from today', () => {
   assert.equal(deadlineStatus('2027-01-13', today), 'risk')
   assert.equal(deadlineStatus('2027-01-14', today), 'normal')
   assert.equal(deadlineStatus('2027-01-12', '2027-01-08'), 'risk')
+})
+
+test('the 12 sample orders round-trip through SQLite with all 10 fields unchanged', t => {
+  const store = new Store(':memory:', today)
+  t.after(() => store.db.close())
+  const sample = JSON.parse(readFileSync('orders.json', 'utf8'))
+  const rows = store.db.prepare(`SELECT ref AS reference, customerName, email, service, received AS receivedOn,
+    CASE WHEN held THEN 'ON_HOLD' ELSE stage END AS stage, stageSince, deadline AS neededBy,
+    CASE WHEN held THEN stage END AS heldFrom, holdReason FROM orders ORDER BY ref`).all()
+  assert.equal(rows.length, 12)
+  assert.equal(rows[2].email, 'Mei.Tanaka@Example.com ')
+  assert.deepEqual(rows.map(row => ({ ...row })), sample)
+  assert.equal(store.track('PT-1003', ' Mei.Tanaka@Example.com ').ref, 'PT-1003')
 })
 
 test('sample totals include late holds, exclude deliveries, retain distinct references and normalize email', t => {
@@ -112,10 +125,12 @@ test('reopening SQLite preserves edits and never reimports the samples', t => {
   const path = join(folder, 'test.sqlite')
   const first = new Store(path, today)
   const saved = first.mutate('PT-1001', 0, advance)
+  first.db.exec("UPDATE orders SET email=lower(trim(email)); PRAGMA user_version=2")
   first.db.close()
   const second = new Store(path, today)
   try {
     assert.deepEqual(second.detail('PT-1001'), saved)
+    assert.equal(second.db.prepare("SELECT email FROM orders WHERE ref='PT-1003'").get()?.email, 'Mei.Tanaka@Example.com ')
     assert.equal(second.snapshot(10).orders.length, 12)
   } finally {
     second.db.close()

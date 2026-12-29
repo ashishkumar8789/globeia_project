@@ -36,19 +36,31 @@ const schema = `
   CREATE INDEX order_history ON history(ref, id);
 `
 
+function readSample() {
+  return JSON.parse(readFileSync('orders.json', 'utf8'))
+}
+
 function loadSample(db: DatabaseSync) {
-  const samples = JSON.parse(readFileSync('orders.json', 'utf8'))
   const insert = db.prepare(`INSERT INTO orders
     (ref,customerName,email,service,received,deadline,stage,stageSince,held,holdReason)
     VALUES (?,?,?,?,?,?,?,?,?,?)`)
-  for (const order of samples) {
+  for (const order of readSample()) {
     const held = order.stage === 'ON_HOLD'
     const stage = held ? order.heldFrom : order.stage
     if (!stageCodes.includes(stage) || !Object.hasOwn(services, order.service))
       throw new Error('Unknown stage or service in orders.json')
-    insert.run(order.reference.trim().toUpperCase(), order.customerName.trim(), order.email.trim().toLowerCase(),
+    insert.run(order.reference, order.customerName, order.email,
       order.service, validateDate(order.receivedOn), order.neededBy && validateDate(order.neededBy),
-      stage, validateDate(order.stageSince), Number(held), order.holdReason?.trim() || null)
+      stage, validateDate(order.stageSince), Number(held), order.holdReason)
+  }
+}
+
+// Version 2 normalized emails on import. Restore only matching sample addresses.
+function restoreSampleEmails(db: DatabaseSync) {
+  const restore = db.prepare('UPDATE orders SET email=? WHERE ref=? AND email=?')
+  for (const { reference, email } of readSample()) {
+    const normalized = email.trim().toLowerCase()
+    if (email !== normalized) restore.run(email, reference, normalized)
   }
 }
 
@@ -66,10 +78,12 @@ export class Store {
       if (version === 0) {
         this.db.exec(schema)
         if (seed) loadSample(this.db)
-        this.db.exec('PRAGMA user_version=2')
-      } else if (version !== 2) {
+      } else if (version === 2) {
+        restoreSampleEmails(this.db)
+      } else if (version !== 3) {
         throw new Error('Incompatible database. Set DATABASE_PATH to a new file for the Globeia dataset.')
       }
+      if (version !== 3) this.db.exec('PRAGMA user_version=3')
     })
   }
 
@@ -133,7 +147,7 @@ export class Store {
   }
 
   track(ref: string, email: string) {
-    const row = this.db.prepare('SELECT ' + columns + ' FROM orders WHERE ref=? AND email=?')
+    const row = this.db.prepare('SELECT ' + columns + ' FROM orders WHERE ref=? AND lower(trim(email))=?')
       .get(ref.trim().toUpperCase(), email.trim().toLowerCase()) as RecordRow | undefined
     if (!row) throw new Problem(404)
     return customerView(row, this.today)
