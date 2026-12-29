@@ -17,7 +17,7 @@ export function OrderDetail({ initial, stages }: { initial: Detail; stages: stri
   const from = new URLSearchParams(location.search).get('from') ?? ''
   const back = /^\/(orders|queue)(\?|$)/.test(from) ? from : '/'
   const days = Math.abs(order.remaining)
-  const remaining = days === 0 && order.due < (order.date) ? 'Past due' :
+  const remaining = days === 0 ? (order.due < order.date ? 'Past due' : 'Due today') :
     days + ' working day' + (days === 1 ? '' : 's') + (order.remaining < 0 ? ' overdue' : ' remaining')
 
   async function submit(change: Change) {

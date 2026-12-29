@@ -59,3 +59,13 @@ test('database exceptions are sanitized', async t => {
   assert.equal(res.status, 503)
   assert.deepEqual(await res.json(), { error: 'Service unavailable' })
 })
+
+test('direct requests cannot skip, advance held orders, or change delivered orders', async t => {
+  const { call } = await start(t)
+  const payload = { action: 'advance', actor: 'Sam', version: 0 }
+  assert.equal((await call('orders/PT-1001', { ...payload, stage: 'DELIVERED' })).status, 400)
+  assert.equal((await call('orders/PT-1009', payload)).status, 409)
+  assert.equal((await call('orders/PT-1005', payload)).status, 409)
+  assert.equal((await call('orders/PT-1001', { ...payload, action: 'resume' })).status, 409)
+  assert.equal((await call('orders/PT-1002', { ...payload, action: 'hold' })).status, 400)
+})
