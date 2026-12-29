@@ -1,6 +1,6 @@
 # PaperTrail
 
-[Globeia internship assignment](https://app.notion.com/p/Globeia-engineering-internship-take-home-task-43fbc3bcfe7681d281ace140ae609596) · [Captioned walkthrough](PaperTrail.webm) · [Phone preview](screenshots/overview-390.png)
+[Globeia internship assignment](https://app.notion.com/p/Globeia-engineering-internship-take-home-task-43fbc3bcfe7681d281ace140ae609596) · [Narrated walkthrough with captions](PaperTrail.webm) · [Phone preview](screenshots/overview-390.png)
 
 PaperTrail helps document operations teams choose the orders to work on each morning. Customers can look up a single order with their reference and email. The app uses React, TypeScript, Express and SQLite through Node's built-in `node:sqlite` driver.
 
@@ -55,7 +55,7 @@ For example, [the confirmation dialog](src/Confirm.tsx) sends a change through [
 
 I spent about **2–3 hours learning API calls and backend integration**. The new tool for me was `node:sqlite`. One detail worth understanding was how a synchronous database write fits into an asynchronous request. The browser awaits the HTTP response. On the server, the driver runs each SQL statement synchronously. A transaction groups the order update and history insert so an error in the second statement rolls back the first. The rollback test demonstrates this with a deliberately failing audit insert.
 
-I used Codex to build the interface, implement the API and database rules, write tests, and produce screenshots and a captioned browser recording. The first implementation assumed that holds extended the due date. Reading the assignment exposed the problem with that assumption. The final logic keeps the original deadline and tests that PT-1009 is still overdue after it resumes. Automated checks also covered duplicate edits, the exact sample totals and the public response fields.
+I used Codex to build the interface, implement the API and database rules, write tests, and produce screenshots and a captioned browser recording. The walkthrough uses an AI-generated English voice to explain the actions and the queue code. The first implementation assumed that holds extended the due date. Reading the assignment exposed the problem with that assumption. The final logic keeps the original deadline and tests that PT-1009 is still overdue after it resumes. Automated checks also covered duplicate edits, the exact sample totals and the public response fields.
 
 ## Verification and next steps
 
