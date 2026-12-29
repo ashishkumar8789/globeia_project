@@ -10,6 +10,7 @@
     "dev": "tsc -p tsconfig.server.json && node build/server/index.js --dev",
     "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build",
     "start": "node build/server/index.js",
+    "demo": "npm run build && npm start",
     "start:tracking": "node build/server/index.js --tracking",
     "test": "tsc -p tsconfig.server.json && node --test \"build/tests/*.test.js\"",
     "test:browser": "playwright test"
