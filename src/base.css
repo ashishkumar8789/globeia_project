@@ -1,0 +1,142 @@
+@import '@fontsource-variable/inter/index.css';
+
+:root {
+  --blue: #2563EB;
+  --hover: #1D4ED8;
+  --navy: #172554;
+  --light: #EFF6FF;
+  --white: #FFFFFF;
+  --bg: #F5F7FB;
+  --line: #E2E8F0;
+  --text: #1E293B;
+  --muted: #64748B;
+  --green: #15803D;
+  --amber: #D97706;
+  --red: #DC2626;
+  --green-bg: #F0FDF4;
+  --amber-bg: #FFFBEB;
+  --red-bg: #FEF2F2;
+  --amber-text: #975006;
+  --secondary: #475569;
+  --gray: #F8FAFC;
+  --track: #EDF2FA;
+  --sidebar: 224px;
+  --shadow: 0 1px 2px rgb(23 37 84 / 4%);
+  font: 400 14px/1.5 'Inter Variable', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box }
+body, p, h1, h2, h3, ol, ul, dl, dd { margin: 0 }
+ol, ul { padding: 0; list-style: none }
+h1, h2, h3, strong, b { font-weight: 600 }
+h1 { font-size: 28px; line-height: 1.28; letter-spacing: -.8px; color: var(--navy) }
+h2 { font-size: 18px; line-height: 1.4; letter-spacing: -.4px }
+h3 { font-size: 15px }
+p, small, .muted { color: var(--muted) }
+small { font-size: 12px }
+svg { flex: none; stroke-width: 1.8 }
+button, input, textarea, select { font: inherit; color: inherit }
+button, a, select { cursor: pointer; touch-action: manipulation }
+button, a { transition: background-color 150ms, color 150ms, border-color 150ms }
+button { background: transparent; border: 0; padding: 0 }
+button:disabled, input:disabled, textarea:disabled { cursor: default; opacity: .65 }
+a { color: inherit; text-decoration: none }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px }
+input, select, textarea {
+  width: 100%; min-width: 0; padding: 9px 12px; background: var(--white);
+  border: 1px solid #CBD5E1; border-radius: 7px;
+}
+textarea { resize: vertical; min-height: 96px }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue); outline: 3px solid var(--light);
+}
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1 }
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 500 }
+label :is(input, select, textarea) { font-size: 14px; font-weight: 400 }
+.btn, .link, .icon-btn, .brand, .row, .between {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.row, .between { display: flex; justify-content: flex-start }
+.between { justify-content: space-between }
+.btn {
+  font-weight: 550; border: 1px solid var(--line); border-radius: 7px;
+  min-height: 40px; padding: 8px 16px; background: var(--white); box-shadow: var(--shadow);
+}
+.btn:hover:enabled, a.btn:hover, .icon-btn:hover { background: var(--light); color: var(--blue) }
+.btn.primary { background: var(--blue); color: var(--white); border-color: var(--blue) }
+.btn.primary:hover:enabled, a.btn.primary:hover { background: var(--hover); color: var(--white) }
+.link { color: var(--blue); font-size: 13px; font-weight: 550; gap: 6px }
+.link:hover { color: var(--hover); text-decoration: underline }
+.icon-btn { height: 36px; width: 36px; border-radius: 6px; color: var(--secondary) }
+.panel {
+  background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.panel-head { padding: 20px 24px }
+.page-heading { margin-bottom: 24px; flex-wrap: wrap; gap: 16px }
+.page-heading p { margin-top: 6px }
+.stack { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) }
+.empty { padding: 40px 20px; text-align: center; color: var(--muted) }
+.empty h2 { color: var(--text); margin-bottom: 8px }
+.empty .btn { margin-top: 16px }
+.error { color: var(--red); font-size: 13px }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+dialog { color: inherit; border: none; padding: 0; border-radius: 12px; background: var(--white) }
+dialog::backdrop { background: rgb(15 23 42 / 35%) }
+
+.brand { font-size: 21px; font-weight: 700; gap: 10px; letter-spacing: -.75px; color: var(--navy) }
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; background: var(--white);
+  border-right: 1px solid var(--line); width: var(--sidebar);
+}
+.nav-content { display: flex; flex-direction: column; height: 100%; padding: 28px 16px 20px }
+.nav-content > .between { padding-left: 8px; margin-bottom: 36px }
+.nav-content nav { display: grid; gap: 6px }
+.nav-content nav a {
+  display: flex; align-items: center; gap: 12px; padding: 12px;
+  color: var(--secondary); font-weight: 500; border-radius: 8px;
+}
+.nav-content nav a:hover { background: var(--bg) }
+.nav-content nav a[aria-current] { background: var(--light); color: var(--blue); font-weight: 600 }
+.nav-content nav a:last-child { margin-top: 16px; position: relative }
+.nav-content nav a:last-child::before {
+  position: absolute; content: ''; inset: -12px 4px auto; border-top: 1px solid var(--line);
+}
+.business-date { margin-top: auto; border-top: 1px solid var(--line); padding: 20px 8px 4px; gap: 12px }
+.business-date svg { color: var(--muted) }
+.business-date strong { display: block; font-size: 13px; font-weight: 550 }
+.workspace { margin-left: var(--sidebar) }
+.workspace main { max-width: 1512px; margin: auto; padding: 32px clamp(24px, 2.6vw, 44px) 40px }
+.mobile-header { display: none }
+.drawer { margin: 0; width: 272px; height: 100dvh; max-height: none; border-radius: 0 }
+.skip { position: fixed; top: -80px; left: 8px; padding: 12px; background: var(--white); z-index: 1 }
+.skip:focus { top: 8px }
+@media (max-width: 1000px) {
+  .sidebar { display: none }
+  .workspace { margin: 0 }
+  .mobile-header {
+    display: flex; background: var(--white); border-bottom: 1px solid var(--line);
+    padding: 12px 20px; gap: 16px;
+  }
+  .workspace main { padding: 24px }
+}
+@media (max-width: 600px) {
+  .mobile-header { padding: 10px 12px; gap: 8px }
+  .brand { font-size: 19px }
+  .brand img { width: 30px; height: 30px }
+  .workspace main { padding: 20px 16px 32px }
+  .page-heading { margin-bottom: 16px; gap: 12px }
+  h1 { font-size: 26px }
+  .stack { gap: 16px }
+  .panel-head { padding: 16px }
+  input, textarea, select, label :is(input, select, textarea) { font-size: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}

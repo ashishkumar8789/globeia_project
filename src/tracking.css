@@ -1,0 +1,19 @@
+.portal { min-height: 100dvh; background: var(--white) }
+.portal header { border-bottom: 1px solid var(--line); padding: 20px 32px; display: flex }
+.portal main { padding: clamp(48px, 12vh, 120px) 20px 48px }
+.portal form { max-width: 396px; margin: auto }
+.portal form p { margin-top: 12px; margin-bottom: 8px }
+.portal form label { gap: 8px }
+.portal input, .portal .btn { min-height: 44px }
+.portal .btn { margin-top: 4px }
+.track-result { max-width: 680px; margin: auto; text-align: center; gap: 32px }
+.track-result h1 { margin-top: 8px; outline: 0 }
+.target { background: var(--light); padding: 24px; border-radius: 12px }
+.target .row { justify-content: center; color: var(--hover); font-weight: 500 }
+.target h2 { margin: 8px 0; color: var(--navy) }
+.target p { color: var(--secondary) }
+@media (max-width: 640px) {
+  .portal header { padding: 16px 20px }
+  .track-result { gap: 20px }
+  .track-result .steps { margin: auto }
+}

@@ -1,0 +1,39 @@
+.badge, .stage {
+  display: inline-flex; gap: 5px; align-items: center; background: var(--bg);
+  color: var(--secondary); font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px;
+}
+.badge { white-space: nowrap; border-radius: 20px }
+.badge.overdue { color: var(--red); background: var(--red-bg) }
+.badge.risk { color: var(--amber-text); background: var(--amber-bg) }
+.badge.normal, .badge.completed { color: var(--green); background: var(--green-bg) }
+.stage-cell { display: flex; gap: 4px; flex-wrap: wrap }
+.stage-cell .badge { color: var(--navy); background: var(--light) }
+.back { margin-bottom: 20px }
+.actions { flex-wrap: wrap }
+.progress { padding: 0 24px 24px }
+.progress .panel-head { padding-inline: 0 }
+.hold { background: var(--bg); padding: 16px; border-radius: 8px; margin-top: 20px }
+.hold p, .audit-reason { overflow-wrap: anywhere; white-space: pre-wrap; margin-top: 4px; color: var(--secondary) }
+.dates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0 24px 24px }
+.dates dt { font-size: 13px; color: var(--muted) }
+.dates dd { font-size: 14px; margin-top: 4px; font-weight: 550 }
+.audit li { padding: 16px 24px; border-top: 1px solid var(--line) }
+.audit .between { flex-wrap: wrap; gap: 4px }
+.audit .event { font-weight: 550 }
+.audit p { margin-top: 4px; font-size: 13px; overflow-wrap: anywhere }
+.activity td { padding-block: 14px; overflow-wrap: anywhere }
+.event svg { color: var(--blue) }
+time { font-size: 12px; color: var(--muted) }
+.confirm { width: min(432px, 92vw); padding: 24px }
+.confirm .row { justify-content: flex-end }
+.confirm p { margin-top: 4px }
+@media (max-width: 840px) {
+  .dates { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 600px) {
+  .progress, .dates { padding: 0 16px 16px }
+  .actions .btn { font-size: 13px; padding-inline: 10px }
+  .confirm, .audit li { padding: 16px }
+  .activity td { padding-block: 6px }
+  .activity .event { text-align: right }
+}

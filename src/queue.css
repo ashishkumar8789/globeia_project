@@ -1,0 +1,52 @@
+.capacity { font-weight: 500; gap: 12px }
+.capacity select { width: auto; padding-right: 16px }
+.queue-info {
+  align-items: flex-start; font-size: 13px; color: var(--secondary);
+  padding: 12px 16px; border-radius: 8px; background: var(--light); border: 1px solid #DBEAFE;
+}
+.queue-info svg { color: var(--blue); margin-top: 1px }
+.count {
+  display: inline-block; vertical-align: 2px; margin-left: 4px; font-size: 13px;
+  padding: 2px 8px; border-radius: 6px; background: var(--light); color: var(--blue);
+}
+.queue-item {
+  padding: 16px 24px; border-top: 1px solid var(--line); display: grid; gap: 20px;
+  grid-template-columns: auto 1fr minmax(184px, .85fr) 1.4fr auto;
+  align-items: center; font-size: 13px;
+}
+.queue-item:hover { background: var(--gray) }
+.queue-order { display: grid; gap: 4px; justify-items: start }
+.queue-order strong { font-size: 14px }
+.queue-order > span:not(.stage) { color: var(--secondary) }
+.queue-item .btn { color: var(--blue); min-height: 36px; padding: 8px 12px }
+.deadlines { display: grid; gap: 6px }
+.deadlines div { display: grid; gap: 8px; grid-template-columns: 72px auto }
+.deadlines dt { color: var(--muted) }
+.priority p { margin-top: 4px; color: var(--secondary) }
+.priority .reason { font-weight: 600 }
+.hold-preview li a {
+  display: grid; align-items: center; gap: 16px; border-top: 1px solid var(--line);
+  grid-template-columns: 112px 1fr 1fr 2.5fr auto; padding: 16px 24px; font-size: 13px;
+}
+.hold-preview li a:hover { background: var(--light) }
+.hold-preview li:last-child a { border-radius: 0 0 12px 12px }
+.hold-preview a .row { color: var(--blue); font-weight: 550 }
+.hold-preview a > svg { color: var(--blue) }
+@media (max-width: 840px) {
+  .hold-preview li a { grid-template-columns: 1fr auto; padding: 16px; gap: 8px }
+  .hold-preview .muted { grid-column: 1 / -1 }
+  .hold-preview a > svg { display: none }
+}
+@media (max-width: 1160px) and (min-width: 1001px), (max-width: 900px) {
+  .queue-item { grid-template-columns: auto 1fr 1fr auto; gap: 12px }
+  .priority { grid-column: 2 / -1; grid-row: 2 }
+  .priority p { margin-top: 0 }
+}
+@media (max-width: 640px) {
+  .queue-item { grid-template-columns: auto 1fr; padding: 16px; align-items: start }
+  .queue-item > :nth-child(n+3) { grid-column: 2 }
+  .priority { grid-row: auto }
+  .queue-item .btn { justify-self: start }
+  .queue-order { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px }
+  .queue-order span:not(.stage) { order: 1; width: 100% }
+}

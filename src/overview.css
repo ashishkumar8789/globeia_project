@@ -1,0 +1,76 @@
+.date-label {
+  background: var(--white); color: var(--secondary); border: 1px solid var(--line);
+  font-size: 13px; font-weight: 500; padding: 9px 14px; border-radius: 8px;
+}
+.date-label svg { color: var(--blue) }
+.metrics { display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.metric {
+  --accent: var(--blue); --tint: var(--light);
+  display: flex; align-items: center; gap: 16px; padding: 22px 20px;
+  font-size: 13px; font-weight: 500; color: var(--secondary); position: relative;
+}
+.metric.overdue { --accent: var(--red); --tint: var(--red-bg) }
+.metric.risk { --accent: var(--amber); --tint: var(--amber-bg) }
+.metric.held { --accent: var(--secondary); --tint: var(--bg) }
+.metric strong { display: block; margin-top: 4px; font-size: 30px; line-height: 1.15; color: var(--navy); letter-spacing: -.8px }
+.metric-icon {
+  background: var(--tint); color: var(--accent); height: 44px; width: 44px; flex: none;
+  display: grid; place-items: center; border-radius: 10px;
+}
+.metric-arrow { position: absolute; right: 16px; top: 16px; color: var(--muted) }
+.metric:hover { border-color: var(--blue) }
+.metric:hover .metric-arrow { color: var(--blue) }
+.summary { display: grid; gap: 20px; grid-template-columns: 1fr 1.12fr }
+.pipeline { display: flex; flex-direction: column }
+.pipeline .panel-head span { color: var(--muted); font-size: 13px }
+.bars { display: grid; flex: 1; padding: 0 16px 16px }
+.bars a {
+  display: grid; grid-template-columns: 134px minmax(0, 1fr) 32px; align-items: center;
+  gap: 12px; padding: 8px; border-radius: 6px; font-size: 13px; font-weight: 500;
+}
+.bars a:hover, .preview a.row:hover { background: var(--light) }
+.bars strong { text-align: right; font-variant-numeric: tabular-nums }
+.bar-track { height: 12px; border-radius: 4px; background: var(--track) }
+.bar-track span { display: block; border-radius: inherit; background: var(--blue); height: 100% }
+.preview .panel-head { padding-bottom: 12px }
+.preview ol { padding: 0 16px 8px }
+.preview li + li { border-top: 1px solid var(--line) }
+.preview a.row { gap: 12px; padding: 10px 8px; border-radius: 6px; font-size: 13px }
+.preview-order { flex: 1; min-width: 0 }
+.preview-order small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.preview a.row svg { color: var(--muted) }
+.rank {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; flex: none;
+  font-size: 13px; color: var(--blue); background: var(--light); font-weight: 600; border-radius: 7px;
+}
+.reason { font-size: 13px; font-weight: 500; color: var(--secondary) }
+.reason.overdue { color: var(--red) }
+.reason.risk { color: var(--amber-text) }
+@media (max-width: 1200px) {
+  .metric { gap: 12px; padding: 20px 16px }
+  .metric-arrow { top: auto; bottom: 16px }
+  .bars a { grid-template-columns: 132px minmax(0, 1fr) 24px }
+}
+@media (max-width: 840px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .summary { grid-template-columns: minmax(0, 1fr) }
+  .bars a { min-height: 44px }
+}
+@media (max-width: 600px) {
+  .date-label { padding: 0; background: none; border: 0 }
+  .metrics { gap: 12px }
+  .metric { gap: 8px; padding: 14px 12px; font-size: 12px }
+  .metric strong { font-size: 28px }
+  .metric-icon { height: 32px; width: 32px; border-radius: 8px }
+  .metric-icon svg { width: 18px }
+  .metric-arrow { display: none }
+  .summary { gap: 16px }
+  .preview ol, .bars { padding: 0 8px 8px }
+  .preview a.row { gap: 8px }
+  .preview .reason { font-size: 12px }
+  .preview .panel-head { flex-wrap: wrap }
+}
+@media (max-width: 365px) {
+  .metric { flex-direction: column; align-items: flex-start }
+  .preview a.row svg { display: none }
+}
